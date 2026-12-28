@@ -77,6 +77,29 @@
       }
     }
 
+    @keyframes memoryReveal {
+      from {
+        opacity: 0;
+        filter: blur(4px);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0);
+      }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+      18%, 36% {
+        transform: scale(1.12);
+      }
+      27%, 45% {
+        transform: scale(1);
+      }
+    }
+
     .app {
       position: relative;
       z-index: 1;
@@ -243,6 +266,103 @@
       text-align: right;
     }
 
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding: 4px;
+    }
+
+    .memory-card {
+      min-width: 0;
+      margin: 0;
+      padding: 7px 7px 0;
+      overflow: hidden;
+      border: 1px solid rgba(51, 34, 34, 0.07);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(84, 42, 52, 0.12);
+      animation: memoryReveal 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .memory-card:nth-child(2) { animation-delay: 0.06s; }
+    .memory-card:nth-child(3) { animation-delay: 0.12s; }
+    .memory-card:nth-child(4) { animation-delay: 0.18s; }
+    .memory-card:nth-child(5) { animation-delay: 0.24s; }
+    .memory-card:nth-child(6) { animation-delay: 0.3s; }
+    .memory-card:nth-child(odd) { --memory-tilt: -1deg; transform: rotate(var(--memory-tilt)); }
+    .memory-card:nth-child(even) { --memory-tilt: 1deg; transform: rotate(var(--memory-tilt)); }
+
+    .memory-card:hover {
+      z-index: 1;
+      transform: translateY(-5px) rotate(0deg) scale(1.03);
+      box-shadow: 0 14px 28px rgba(84, 42, 52, 0.2);
+    }
+
+    .memory-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 9px;
+      transition: transform 0.45s ease;
+    }
+
+    .memory-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .memory-card figcaption {
+      min-height: 38px;
+      display: grid;
+      place-items: center;
+      padding: 6px 2px;
+      color: #8c3347;
+      font-family: "Caveat", cursive;
+      font-size: clamp(1rem, 2vw, 1.22rem);
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .love-note {
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+      margin: 28px 0 12px;
+      padding: 20px 10px 16px;
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse at center, rgba(247, 220, 226, 0.8), transparent 72%);
+      text-align: center;
+    }
+
+    .love-note strong {
+      color: #8c3347;
+      font-family: "Caveat", cursive;
+      font-size: clamp(3.4rem, 14vw, 5.4rem);
+      line-height: 0.82;
+      text-shadow: 0 5px 18px rgba(212, 106, 126, 0.18);
+    }
+
+    .love-note-heart {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 2.4rem;
+      animation: heartbeat 1.6s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     @media (max-width: 520px) {
       body {
         justify-content: flex-start;
@@ -259,10 +379,19 @@
         padding: 40px clamp(20px, 7vw, 28px);
       }
 
-      .footer-nav {
+      .memory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .app .footer-nav {
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         gap: 8px;
+      }
+
+      .app .dots {
+        gap: 5px;
       }
 
       .footer-nav .nav-btn {
@@ -363,7 +492,7 @@
 
   <main class="app">
     <div class="topbar">
-      <span id="pageCounter">Page 1 of 3 — For Sakshi</span>
+      <span id="pageCounter">Page 1 of 5 — For Sakshi</span>
       <div class="controls">
         <button class="pill" id="musicBtn" type="button" aria-pressed="false">Play soft tune</button>
       </div>
@@ -403,9 +532,72 @@
           </p>
         </section>
 
-        <section class="page" data-page="2">
-          <span class="tag">Page 3 · For Your Future</span>
+        <section class="page memory-page" data-page="2">
+          <span class="tag">Page 3 · Our Little Memories</span>
+          <h2>Little Moments, Big Love 🌸</h2>
+          <div class="memory-grid">
+            <figure class="memory-card">
+              <img src="images/memory-01.jpg" alt="A sweet selfie together" loading="lazy" />
+              <figcaption>Us, side by side</figcaption>
+            </figure>
+            <figure class="memory-card">
+              <img src="images/memory-02.jpg" alt="A close-up selfie together" loading="lazy" />
+              <figcaption>My favorite company</figcaption>
+            </figure>
+            <figure class="memory-card">
+              <img src="images/memory-03.jpg" alt="Smiling together" loading="lazy" />
+              <figcaption>Your smile, my favorite</figcaption>
+            </figure>
+            <figure class="memory-card">
+              <img src="images/memory-04.jpg" alt="A playful selfie together" loading="lazy" />
+              <figcaption>Little moments, big feelings</figcaption>
+            </figure>
+            <figure class="memory-card">
+              <img src="images/memory-05.jpg" alt="A cozy selfie together" loading="lazy" />
+              <figcaption>My favorite view: us</figcaption>
+            </figure>
+            <figure class="memory-card">
+              <img src="images/memory-06.jpg" alt="Enjoying a sunny day together" loading="lazy" />
+              <figcaption>Adventures with you</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="page memory-page" data-page="3">
+          <span class="tag">Page 4 · More Little Memories</span>
+          <h2>Every Day, I Choose You 💗</h2>
+          <div class="memory-grid">
+            <figure class="memory-card">
+              <img src="images/memory-07.jpg" alt="A dressed-up selfie together" loading="lazy" />
+              <figcaption>All dressed up, still my favorite</figcaption>
+            </figure>
+            <figure class="memory-card">
+              <img src="images/memory-08.jpg" alt="A close, cozy selfie together" loading="lazy" />
+              <figcaption>A little closer to my heart</figcaption>
+            </figure>
+            <figure class="memory-card">
+              <img src="images/memory-09.jpg" alt="Smiling together among flowers" loading="lazy" />
+              <figcaption>A day full of smiles</figcaption>
+            </figure>
+            <figure class="memory-card">
+              <img src="images/memory-10.jpg" alt="A cozy afternoon together" loading="lazy" />
+              <figcaption>Slow afternoons together</figcaption>
+            </figure>
+            <figure class="memory-card">
+              <img src="images/memory-11.jpg" alt="A happy selfie together" loading="lazy" />
+              <figcaption>Anywhere feels like home</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="page" data-page="4">
+          <span class="tag">Page 5 · For Your Future</span>
           <h2>Mera Betu, Sakshi 🌼</h2>
+          <div class="love-note">
+            <span aria-hidden="true">🌷</span>
+            <strong>I love you,<br />babygurll</strong>
+            <span class="love-note-heart" aria-hidden="true">💖</span>
+          </div>
           <p class="letter-text">
             I trust you and believe in you. You can achieve anything you set your heart to—just stay
             practical and keep focusing on your studies. But today, let yourself enjoy every moment.
@@ -426,6 +618,8 @@
         <button class="dot active" type="button" data-goto="0" aria-label="Go to page 1"></button>
         <button class="dot" type="button" data-goto="1" aria-label="Go to page 2"></button>
         <button class="dot" type="button" data-goto="2" aria-label="Go to page 3"></button>
+        <button class="dot" type="button" data-goto="3" aria-label="Go to page 4"></button>
+        <button class="dot" type="button" data-goto="4" aria-label="Go to page 5"></button>
       </div>
       <button class="nav-btn" id="nextBtn" type="button">Next page</button>
     </div>
